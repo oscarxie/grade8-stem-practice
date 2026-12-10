@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: grade8-stem-practice-api
+    runtime: python
+    plan: free
+    branch: main
+    region: singapore
+    buildCommand: pip install -r requirements.txt && python scripts/build_db.py
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/catalog
+    buildFilter:
+      paths:
+        - backend/**
+        - scripts/build_db.py
+        - requirements.txt
+        - render.yaml
+    envVars:
+      - key: PYTHON_VERSION
+        value: '3.12.10'
+      - key: GRADE8_CORS_ORIGINS
+        value: https://oscarxie.github.io

@@ -26,6 +26,13 @@ Vite 将 API 请求代理到 8000 端口的 FastAPI。首次启动时，脚本�
 | `backend/main.py` | FastAPI 教材目录、知识卡片、练习与判分接口 |
 | `scripts/build_db.py` | 下载固定版本的原始数据并构建 SQLite |
 | `scripts/start_local.py` | 初始化题库并启动前后端 |
+| `render.yaml` | 免费 Render Web Service 的构建和运行配置 |
+
+## 线上部署
+
+`render.yaml` 定义了 Render 免费 Python 服务。构建时运行建库脚本，FastAPI 启动后通过
+`/api/catalog` 检查题库可用性。将 GitHub 仓库变量 `VITE_API_BASE_URL` 设为该服务的
+HTTPS 地址，再运行 `Deploy frontend to GitHub Pages` 工作流。工作流使用 Pages 的项目路径构建前端。
 
 ## API
 
